@@ -1,18 +1,25 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 import application.SimShopPresenter;
 import domain.SimShopModel;
-import infrastructure.InMemorySimShopModel;
+import infrastructure.DefaultSimShopModel;
+import infrastructure.InMemorySimSaleRepository;
 import ui.MainFrame;
 
 import javax.swing.*;
 
 
+
 void main() {
     SwingUtilities.invokeLater(() -> {
-        SimShopModel model = new InMemorySimShopModel();
+        // 1. Создаем инфраструктуру (хранилище)
+        InMemorySimSaleRepository repository = new InMemorySimSaleRepository();
+
+        // 2. Создаем модель, передавая ей хранилище
+        SimShopModel model = new DefaultSimShopModel(repository);
+
+        // 3. Создаем View и Presenter
         MainFrame frame = new MainFrame();
         SimShopPresenter presenter = new SimShopPresenter(model, frame);
+
         frame.setListener(presenter);
         frame.setVisible(true);
     });

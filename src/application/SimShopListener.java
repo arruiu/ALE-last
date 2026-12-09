@@ -1,4 +1,4 @@
-package domain;
+package application;
 
 public interface SimShopListener {
     void onAdd();
