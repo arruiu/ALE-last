@@ -1,28 +1,27 @@
 package application;
 import domain.SimSale;
-import domain.SimShopModel;
+import ui.SimShopListener;
 import ui.SimShopView;
 
 import java.util.List;
 
 public class SimShopPresenter implements SimShopListener {
-    private final SimShopModel model;
+    private final SimShopService service;
     private final SimShopView view;
 
-    public SimShopPresenter(SimShopModel model, SimShopView view) {
-        this.model = model;
+    public SimShopPresenter(SimShopService service, SimShopView view) {
+        this.service = service;
         this.view = view;
-        refreshAll(); // Первичная загрузка данных
+        refreshAll();
     }
 
     @Override
     public void onAdd() {
-        String[] values = view.formValues();
-        String error = model.tryAdd(values[0], values[1], values[2], values[3], values[4], values[5], values[6]);
-
+        String[] v = view.formValues();
+        String error = service.addSale(v[0], v[1], v[2], v[3], v[4], v[5], v[6]);
         if (error == null) {
             view.clearError();
-            refreshAll(); // Обновляем таблицу и статистику
+            refreshAll();
         } else {
             view.showError(error);
         }
@@ -30,7 +29,7 @@ public class SimShopPresenter implements SimShopListener {
 
     @Override
     public void onFilterChanged() {
-        refreshAll(); // При смене фильтра пересчитываем всё
+        refreshAll();
     }
 
     @Override
@@ -43,49 +42,25 @@ public class SimShopPresenter implements SimShopListener {
         refreshTariffRevenue();
     }
 
-    // --- Вспомогательные методы обновления ---
-
     private void refreshAll() {
-        refreshTable();
-        refreshStatus();
-        refreshPeriodCount();
-        refreshTariffRevenue();
-        refreshTop3();
-        refreshUnique();
-    }
+        // 1 раз получаем список и передаем везде
+        List<SimSale> list = service.getFilteredSales(view.filterTariff(), view.filterName());
 
-    private void refreshTable() {
-        List<SimSale> list = model.filtered(view.filterTariff(), view.filterName());
         view.showTable(list);
-    }
-
-    private void refreshStatus() {
-        // Получаем отфильтрованный список
-        List<SimSale> list = model.filtered(view.filterTariff(), view.filterName());
-        // Получаем полный список (для "Показано N из M")
-        List<SimSale> all = model.filtered("Все", "");
-
-        view.showStatus(list.size(), all.size(), model.revenue(list), model.average(list));
+        view.showStatus(list.size(), service.getTotalCount(), service.revenue(list), service.average(list));
+        view.showPeriodCount(service.countPeriod(list, view.statPeriod()));
+        view.showTariffRevenue(service.revenueByTariff(list, view.statTariff()));
+        view.showTop3(service.top3(list));
+        view.showUnique(service.uniqueClients(list));
     }
 
     private void refreshPeriodCount() {
-        List<SimSale> list = model.filtered(view.filterTariff(), view.filterName());
-        view.showPeriodCount(model.countPeriod(list, view.statPeriod()));
+        List<SimSale> list = service.getFilteredSales(view.filterTariff(), view.filterName());
+        view.showPeriodCount(service.countPeriod(list, view.statPeriod()));
     }
 
     private void refreshTariffRevenue() {
-        List<SimSale> list = model.filtered(view.filterTariff(), view.filterName());
-        view.showTariffRevenue(model.revenueByTariff(list, view.statTariff()));
-    }
-
-    private void refreshTop3() {
-        List<SimSale> list = model.filtered(view.filterTariff(), view.filterName());
-        view.showTop3(model.top3(list));
-    }
-
-    private void refreshUnique() {
-        List<SimSale> list = model.filtered(view.filterTariff(), view.filterName());
-        view.showUnique(model.uniqueClients(list));
+        List<SimSale> list = service.getFilteredSales(view.filterTariff(), view.filterName());
+        view.showTariffRevenue(service.revenueByTariff(list, view.statTariff()));
     }
 }
-

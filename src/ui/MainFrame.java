@@ -1,7 +1,6 @@
 package ui;
 
 import domain.SimSale;
-import application.SimShopListener;
 
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;

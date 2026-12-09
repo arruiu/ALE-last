@@ -1,4 +1,4 @@
-package application;
+package ui;
 
 public interface SimShopListener {
     void onAdd();
