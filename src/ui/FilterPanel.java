@@ -4,7 +4,7 @@ import javax.swing.*;
 import java.awt.*;
 
 public class FilterPanel extends JPanel {
-    private final JComboBox<String> tariffCombo = new JComboBox<>(new String[]{"Все", "Безлим", "Оптимум", "Старт"});
+    private final JComboBox<String> tariffCombo = new JComboBox<>(new String[]{"Все", "Безлим", "Оптимум", "Старт", "Премиум"});
     private final JTextField nameField = new JTextField();
     private final JLabel infoLabel = new JLabel("Показано 0 из 0 записей");
 

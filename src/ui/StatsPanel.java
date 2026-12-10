@@ -10,7 +10,7 @@ public class StatsPanel extends JPanel {
     private final JLabel periodCountLabel = new JLabel("0", SwingConstants.CENTER);
 
     // Карточка 2: Выручка по тарифу
-    private final JComboBox<String> statTariffCombo = new JComboBox<>(new String[]{"Безлим", "Оптимум", "Старт"});
+    private final JComboBox<String> statTariffCombo = new JComboBox<>(new String[]{"Безлим", "Оптимум", "Старт", "Премиум"});
     private final JLabel tariffRevenueLabel = new JLabel("0 ₽", SwingConstants.CENTER);
 
     // Карточка 3: Топ-3 тарифа

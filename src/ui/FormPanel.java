@@ -3,6 +3,7 @@ package ui;
 import javax.swing.*;
 import java.awt.*;
 
+
 public class FormPanel extends JPanel {
     private final JTextField fullNameField = new JTextField();
     private final JTextField seriesField = new JTextField();
@@ -10,7 +11,7 @@ public class FormPanel extends JPanel {
     private final JTextField codeField = new JTextField();
     private final JTextField phoneField = new JTextField();
     private final JTextField dateField = new JTextField();
-    private final JComboBox<String> tariffCombo = new JComboBox<>(new String[]{"Безлим", "Оптимум", "Старт"});
+    private final JComboBox<String> tariffCombo = new JComboBox<>(new String[]{"Безлим", "Оптимум", "Старт", "Премиум"});
     private final JButton addButton = new JButton("Оформить");
     private final JLabel errorLabel = new JLabel(" ");
 

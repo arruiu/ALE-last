@@ -11,19 +11,37 @@ public class StatisticsCalculator {
     private static final int       STUDY_YEAR  = STUDY_DATE.getYear();
     private static final int       STUDY_MONTH = STUDY_DATE.getMonthValue();
 
+
     public int countPeriod(List<SimSale> list, String period) {
-        if (list == null || list.isEmpty()) return 0;
+
+        if (list == null || list.isEmpty() || period == null) {
+            return 0;
+        }
+
         return (int) list.stream().filter(s -> {
+
             LocalDate d = s.date();
+
             return switch (period) {
                 case "День" -> d.equals(STUDY_DATE);
-                case "Неделя" -> !d.isBefore(WEEK_START) && !d.isAfter(STUDY_DATE);
-                case "Месяц" -> d.getYear() == STUDY_YEAR && d.getMonthValue() == STUDY_MONTH;
-                case "Год" -> d.getYear() == STUDY_YEAR;
+
+                case "Неделя" ->
+                        !d.isBefore(WEEK_START)
+                                && !d.isAfter(STUDY_DATE);
+
+                case "Месяц" ->
+                        d.getYear() == STUDY_YEAR
+                                && d.getMonthValue() == STUDY_MONTH;
+
+                case "Год" ->
+                        d.getYear() == STUDY_YEAR;
+
                 default -> false;
             };
+
         }).count();
     }
+
 
     public int revenue(List<SimSale> list) {
         if (list == null) return 0;
